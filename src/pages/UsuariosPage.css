@@ -1,10 +1,1 @@
-/* Tabla visible en desktop, oculta en móvil */
-.tabla-desktop { display: block; }
-
-/* Tarjetas visibles en móvil, ocultas en desktop */
-.cards-movil { display: none; flex-direction: column; gap: .65rem; margin-top: .5rem; }
-
-@media (max-width: 640px) {
-  .tabla-desktop { display: none; }
-  .cards-movil   { display: flex; }
-}
+/* Estilos migrados a src/index.css */

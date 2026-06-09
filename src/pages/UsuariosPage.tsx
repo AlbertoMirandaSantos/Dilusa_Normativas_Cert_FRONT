@@ -1,5 +1,4 @@
 import { useState } from 'react'
-import './UsuariosPage.css'
 
 interface Usuario {
   id: number

@@ -327,6 +327,24 @@ tbody td      { padding: .62rem 1rem; color: #333; vertical-align: middle; }
 /* ── Acciones ─────────────────────────────────────────────── */
 .acciones { display: flex; gap: .35rem; }
 
+/* ── Cabecera de página ───────────────────────────────────── */
+.page-header {
+  display: flex; align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap; gap: .75rem; margin-bottom: 1.25rem;
+}
+.page-header h2 { margin: 0; font-size: 1.35rem; font-weight: 700; color: var(--dark); }
+.page-sub       { margin: .3rem 0 0; color: #888; font-size: .88rem; }
+
+/* ── Título dentro de card ────────────────────────────────── */
+.card-title { margin: 0 0 1rem; font-size: 1rem; font-weight: 700; color: var(--dark); }
+
+/* ── Utilidades ───────────────────────────────────────────── */
+.text-sm        { font-size: .83rem !important; }
+.overflow-auto  { overflow-x: auto; }
+.flex-gap-sm    { display: flex; gap: .35rem; }
+.flex-gap-md    { display: flex; gap: .5rem; margin-top: .6rem; }
+
 
 /* ════════════════════════════════════════════════════════════
    RESPONSIVE

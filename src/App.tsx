@@ -3,6 +3,7 @@ import LoginPage     from './pages/LoginPage'
 import Layout        from './components/Layout'
 import DashboardPage from './pages/DashboardPage'
 import UsuariosPage  from './pages/UsuariosPage'
+import DocumentosPage  from './pages/DocumentosPage'
 
 export default function App() {
   return (
@@ -15,6 +16,7 @@ export default function App() {
         <Route element={<Layout />}>
           <Route path="/dashboard" element={<DashboardPage />} />
           <Route path="/usuarios"  element={<UsuariosPage />} />
+           <Route path="/documentos"  element={<DocumentosPage />} />
         </Route>
 
         {/* Cualquier ruta desconocida → Login */}

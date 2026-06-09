@@ -9,13 +9,7 @@ interface Usuario {
   activo: boolean
 }
 
-const MOCK: Usuario[] = [
-  { id: 1, nombre: 'Ana López',    correo: 'ana@dilusa.com',    rol: 'Administrador', activo: true  },
-  { id: 2, nombre: 'Carlos Vega',  correo: 'carlos@dilusa.com', rol: 'Auditor',       activo: true  },
-  { id: 3, nombre: 'María Torres', correo: 'maria@dilusa.com',  rol: 'Supervisor',    activo: true  },
-  { id: 4, nombre: 'Juan Pérez',   correo: 'juan@dilusa.com',   rol: 'Auditor',       activo: false },
-  { id: 5, nombre: 'Laura Díaz',   correo: 'laura@dilusa.com',  rol: 'Supervisor',    activo: true  },
-]
+const MOCK: Usuario[] = []
 
 export default function UsuariosPage() {
   const [lista]               = useState<Usuario[]>(MOCK)

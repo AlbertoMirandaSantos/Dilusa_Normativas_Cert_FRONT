@@ -5,6 +5,7 @@ import './Layout.css'
 const NAV = [
   { to: '/dashboard', icon: '📊', label: 'Dashboard' },
   { to: '/usuarios',  icon: '👤', label: 'Usuarios'  },
+  { to: '/documentos',  icon: '📄', label: 'Documentos'  },
 ]
 
 export default function Layout() {
@@ -31,12 +32,12 @@ export default function Layout() {
           </button>
           <div className="brand">
             <span className="brand-logo">D</span>
-            <span className="brand-text">DILUSA</span>
+            <span className="brand-text">DILUSA - Gestión y Control de Documentación </span>
           </div>
         </div>
         <div className="nav-right">
           <span className="user-badge">👤 Administrador</span>
-          <button className="logout-btn" onClick={logout}>Salir</button>
+          <button className="logout-btn" onClick={logout}>Cerrar Sesión</button>
         </div>
       </header>
 
@@ -57,9 +58,6 @@ export default function Layout() {
               ))}
             </ul>
           </div>
-          <button className="sidebar-logout" onClick={logout}>
-            ⬅ Cerrar sesión
-          </button>
         </nav>
 
         {/* Overlay móvil */}

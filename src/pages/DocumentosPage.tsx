@@ -15,22 +15,18 @@ export default function DocumentosPage() {
       const [modal, setModal]     = useState(false)
       const [confirm, setConfirm] = useState(false)
       const [editando, setEditando] = useState<Documento | null>(null)
-      const [form, setForm]       = useState({ nombre: '', dependencia: '', departamento: '', autores: '', editores: '', activo: true })
+      const [form, setForm]       = useState({ nombre: '', dependencia: '', departamento: '', autores: '', editores: ''})
     
       const abrirNuevo = () => {
-        setForm({ nombre: '', dependencia: '', departamento: '', autores: '', editores: '', activo: true })
+        setForm({ nombre: '', dependencia: '', departamento: '', autores: '', editores: ''})
         setEditando(null)
         setModal(true)
       }
       const abrirEditar = (u: Documento) => {
-        setForm({ nombre: u.nombre, dependencia: u.dependencia, departamento: u.departamento, autores: u.autores, editores: u.editores, activo: u.activo })
+        setForm({ nombre: u.nombre, dependencia: u.dependencia, departamento: u.departamento, autores: u.autores, editores: u.editores})
         setEditando(u)
         setModal(true)
       }
-    
-      const badgeStyle = (activo: boolean): React.CSSProperties =>
-        activo ? { background: '#e8f5e9', color: '#2e7d32' }
-               : { background: '#fde8e8', color: '#b71c1c' }
 
 return (
     <div>
@@ -70,11 +66,6 @@ return (
                   <td style={s.td}>{u.autores}</td>
                   <td style={s.td}>{u.editores}</td>
                   <td style={s.td}>
-                    <span style={{ ...s.badge, ...badgeStyle(u.activo) }}>
-                      {u.activo ? 'Activo' : 'Inactivo'}
-                    </span>
-                  </td>
-                  <td style={s.td}>
                     <div style={{ display: 'flex', gap: '.35rem' }}>
                       <button style={s.btnWarning} onClick={() => abrirEditar(u)}>✏️ Editar</button>
                       <button style={s.btnDanger}  onClick={() => setConfirm(true)}>🗑️ Eliminar</button>
@@ -95,10 +86,7 @@ return (
               <div style={s.cardRow}><span style={s.cardLabel}>Departamento</span><span style={s.cardValue}>{u.departamento}</span></div>
               <div style={s.cardRow}><span style={s.cardLabel}>Autores</span><span style={s.cardValue}>{u.autores}</span></div>
               <div style={s.cardRow}><span style={s.cardLabel}>Editores</span><span style={s.cardValue}>{u.editores}</span></div>
-              <div style={s.cardRow}>
-                <span style={s.cardLabel}>Estado</span>
-                <span style={{ ...s.badge, ...badgeStyle(u.activo) }}>{u.activo ? 'Activo' : 'Inactivo'}</span>
-              </div>
+             
               <div style={{ display: 'flex', gap: '.5rem', marginTop: '.6rem' }}>
                 <button style={{ ...s.btnWarning, flex: 1, justifyContent: 'center' as const }} onClick={() => abrirEditar(u)}>✏️ Editar</button>
                 <button style={{ ...s.btnDanger,  flex: 1, justifyContent: 'center' as const }} onClick={() => setConfirm(true)}>🗑️ Eliminar</button>
@@ -142,14 +130,6 @@ return (
                   <input style={s.input} type="text" value={form.editores}
                     onChange={e => setForm(f => ({ ...f, editores: e.target.value }))}
                     placeholder="Editores" />
-                </div>
-                <div style={s.group}>
-                  <label style={s.label}>Estado</label>
-                  <select style={s.input} value={form.activo ? 'true' : 'false'}
-                    onChange={e => setForm(f => ({ ...f, activo: e.target.value === 'true' }))}>
-                    <option value="true">Activo</option>
-                    <option value="false">Inactivo</option>
-                  </select>
                 </div>
               </div>
             </div>
